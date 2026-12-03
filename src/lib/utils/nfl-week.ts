@@ -64,6 +64,27 @@ export function getWeekDates(season: number, week: number): { start: string; end
 	return { start: toDateString(start), end: toDateString(end) };
 }
 
+// Thanksgiving, the fourth Thursday of November, as 'YYYY-MM-DD'. The hosts make a third pick
+// that week, on one of the Thanksgiving games, saved with specialBet 'thanksgiving'
+export function thanksgivingDate(season: number): string {
+	const novemberFirst = new Date(Date.UTC(season, 10, 1));
+	const firstThursday = 1 + ((4 - novemberFirst.getUTCDay() + 7) % 7);
+	return toDateString(new Date(Date.UTC(season, 10, firstThursday + 21)));
+}
+
+// the NFL week Thanksgiving falls in. Weeks start on Wednesday, so its Thursday games and that
+// Sunday's are always the same week
+export function thanksgivingWeek(season: number): number {
+	const sinceWeekOne =
+		new Date(`${thanksgivingDate(season)}T00:00:00Z`).getTime() - weekOneStart(season).getTime();
+	return Math.floor(sinceWeekOne / WEEK_MS) + 1;
+}
+
+// whether a kickoff is on Thanksgiving Day in New York - the 8:20pm game is already Friday in UTC
+export function isOnThanksgiving(season: number, kickoff: Date): boolean {
+	return toDateString(easternDate(kickoff)) === thanksgivingDate(season);
+}
+
 // whole days in New York since a week's Wednesday: 0 is that Wednesday, 6 its Tuesday, 7 the next
 // Wednesday. Negative before the week starts. Counted from the week asked for rather than the
 // current one, so it keeps counting past week 21 where getCurrentWeek stops
