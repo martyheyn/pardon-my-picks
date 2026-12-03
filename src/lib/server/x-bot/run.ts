@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '$lib/generated/prisma/client';
 import { dev } from '$app/environment';
 import { env } from '$env/dynamic/private';
 import { CURRENT_YEAR } from '$env/static/private';

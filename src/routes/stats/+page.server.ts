@@ -44,7 +44,8 @@ const getRecordPct = (total_picks: number, wins: number, pushes: number) => {
 
 export const load: PageServerLoad = async () => {
 	const currYear = Number(CURRENT_YEAR);
-	// get all of the tail and fade data by person
+	// get all of the tail and fade data by person. Keep ${} out of the SQL comments: Prisma sends
+	// every ${} as a bind parameter, even inside a comment, and Postgres rejects the extras
 	const rawPersonData: RawPersonData[] = await prisma.$queryRaw`
 			SELECT p.person,
 				p.total_picks,
@@ -62,7 +63,7 @@ export const load: PageServerLoad = async () => {
 				FROM "Pick" as p
 				WHERE p.pmt_persona = true
 				AND p.barstool_employee = true
-				-- AND p.year = ${currYear}
+				-- AND p.year = currYear
 				AND p.year IN (2023,2024,2025,2026)
 				AND p.winner IS NOT NULL
 				GROUP BY p.person
@@ -75,7 +76,7 @@ export const load: PageServerLoad = async () => {
 				ON p.id = t.pick_id
 				WHERE p.pmt_persona = true
 				AND p.barstool_employee = true
-				-- AND p.year = ${currYear}
+				-- AND p.year = currYear
 				AND p.year IN (2023,2024,2025,2026)
 				AND p.winner IS NOT NULL
 				GROUP BY p.person
@@ -89,7 +90,7 @@ export const load: PageServerLoad = async () => {
 				ON p.id = f.pick_id
 				WHERE p.pmt_persona = true
 				AND p.barstool_employee = true
-				-- AND p.year = ${currYear}
+				-- AND p.year = currYear
 				AND p.year IN (2023,2024,2025,2026)
 				AND p.winner IS NOT NULL
 				GROUP BY p.person

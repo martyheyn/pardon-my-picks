@@ -3,7 +3,8 @@ import {
 	generateSecureRandomString,
 	getDayOfWeek,
 	hasGameStarted,
-	isBettingOpen
+	isBettingOpen,
+	toPublicUser
 } from '$lib/utils/helpers';
 import { prisma } from '$lib/server/prisma';
 import { fail } from '@sveltejs/kit';
@@ -62,7 +63,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 
 	return {
 		picks,
-		user: locals.user,
+		user: locals.user ? toPublicUser(locals.user, { self: true }) : null,
 		bettingOpen
 	};
 };

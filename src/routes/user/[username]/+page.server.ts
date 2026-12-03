@@ -1,5 +1,5 @@
 import { prisma } from '$lib/server/prisma';
-import { generateSecureRandomString } from '$lib/utils/helpers';
+import { generateSecureRandomString, toPublicUser } from '$lib/utils/helpers';
 import { fail, redirect } from '@sveltejs/kit';
 import { superValidate } from 'sveltekit-superforms';
 import { zod } from 'sveltekit-superforms/adapters';
@@ -86,7 +86,8 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	// initialize forms
 	const form = await superValidate(zod(ProfileFormSchema));
 
-	const user = locals.user && locals.user.username === username ? locals.user : existingUser;
+	// anyone can load anyone's profile, so only the public fields go out - email only on your own
+	const user = toPublicUser(existingUser, { self: usersProfile });
 
 	// get the statsssss
 	const tails = existingUser.tail;

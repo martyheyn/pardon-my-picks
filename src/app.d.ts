@@ -1,6 +1,6 @@
 // See https://kit.svelte.dev/docs/types#app
 // for information about these interfaces
-import type { PrismaClient, User, Session } from '@prisma/client';
+import type { PrismaClient, User, Session } from '$lib/generated/prisma/client';
 import type { PageMeta } from '$lib/utils/types';
 
 declare global {

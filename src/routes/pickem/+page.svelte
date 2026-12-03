@@ -13,7 +13,7 @@
 	import { getContext, onMount } from 'svelte';
 	import AlertFlash from '$lib/components/alert.svelte';
 	import { type PickData, type Alert, type Odds } from '$lib/utils/types';
-	import { type $Enums } from '@prisma/client';
+	import type { $Enums } from '$lib/generated/prisma/browser';
 	import { beforeNavigate } from '$app/navigation';
 	import Modal from '$lib/components/modal.svelte';
 

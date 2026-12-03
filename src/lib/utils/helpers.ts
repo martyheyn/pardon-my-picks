@@ -1,8 +1,42 @@
+import type { PublicUser } from './types';
+
+// what a load function may send the browser about a user (see PublicUser). Fields are copied one by
+// one rather than spread-and-delete, so a column added to User later stays server-side by default.
+// self: the signed-in user looking at their own account - the only time email goes along
+export function toPublicUser(
+	user: { id: string; username: string; avatar: string | null; email: string | null },
+	{ self }: { self: boolean }
+): PublicUser {
+	return {
+		id: user.id,
+		username: user.username,
+		avatar: user.avatar,
+		email: self ? user.email : null
+	};
+}
+
 export function generateSecureRandomString(length: number): string {
 	const bytes = new Uint8Array(length);
 	crypto.getRandomValues(bytes);
 	return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 }
+
+// the Postgres schema named by DATABASE_URL's ?schema= param, for the pg driver adapter. Prisma 6's
+// engine read that param itself; Prisma 7's adapter ignores the URL's and only takes one passed in,
+// and without it queries go to "public". undefined means the adapter default (public).
+// URL.canParse rather than try/catch: an Invalid URL error carries the input, password and all
+export function databaseSchema(databaseUrl: string | undefined): string | undefined {
+	if (!databaseUrl || !URL.canParse(databaseUrl)) return undefined;
+	return new URL(databaseUrl).searchParams.get('schema') || undefined;
+}
+
+// pg connection `options` that pin each session's TimeZone to UTC. The pg driver adapter writes a
+// Date as UTC wall-clock time with no offset ('2026-12-06 18:00:00') and reads timestamptz values
+// back as if they were UTC, so it assumes the session is UTC. On a database whose TimeZone isn't,
+// every gameDate, updatedAt and session expiry would be stored hours off - while Prisma still reads
+// it back looking right, so only mark-games.js and SQL now() checks would notice. Prisma 6 sent
+// absolute instants and didn't need this
+export const UTC_SESSION_OPTIONS = '-c TimeZone=UTC';
 
 export function getDayOfWeek(): number {
 	const date = new Date().toLocaleString('en-US', { timeZone: 'America/New_York' });
