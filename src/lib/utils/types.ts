@@ -1,8 +1,18 @@
-import { type $Enums, Prisma } from '@prisma/client';
+import type { $Enums, Prisma } from '$lib/generated/prisma/browser';
 
 export type Alert = {
 	text: string | undefined;
 	alertType: 'error' | 'success' | undefined;
+};
+
+// the parts of a user that may reach the browser - build it with toPublicUser in utils/helpers.ts.
+// Never the whole User row: load data ends up in __data.json, readable by anyone who can load the
+// page, and the row has the password hash and reset token. email is null unless it's your own account
+export type PublicUser = {
+	id: string;
+	username: string;
+	avatar: string | null;
+	email: string | null;
 };
 
 // a page's link preview tags (og/twitter), rendered by the root layout
@@ -18,12 +28,12 @@ export type PageMeta = {
 	};
 };
 
-export const picksWithTaisAndFades = Prisma.validator<Prisma.PickDefaultArgs>()({
+export const picksWithTaisAndFades = {
 	include: {
 		tail: true,
 		fade: true
 	}
-});
+} satisfies Prisma.PickDefaultArgs;
 export type PicksWithTailsAndFades = Prisma.PickGetPayload<typeof picksWithTaisAndFades>;
 
 export type PickByPerson = {

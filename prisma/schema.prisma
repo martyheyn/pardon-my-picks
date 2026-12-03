@@ -1,10 +1,18 @@
+// generated into src/lib/generated/prisma (gitignored - postinstall runs `prisma generate`).
+// Server code imports ./client, anything that can reach the browser imports ./browser.
+// moduleFormat and importFileExtension are set so the output doesn't depend on tsconfig, which
+// extends .svelte-kit/tsconfig.json - missing on a fresh clone. The .ts extensions also let plain
+// Node (scripts/seed-test-data.js) load the client
 generator client {
-  provider = "prisma-client-js"
+  provider            = "prisma-client"
+  output              = "../src/lib/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "ts"
 }
 
+// the connection URL lives in prisma.config.ts (CLI) and src/lib/server/prisma.ts (app)
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model Pick {

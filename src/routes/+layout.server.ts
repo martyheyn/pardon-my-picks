@@ -1,6 +1,7 @@
 import type { LayoutServerLoad } from './$types';
 import { MAINTENANCE_MODE } from '$env/static/private';
 import { redirect } from '@sveltejs/kit';
+import { toPublicUser } from '$lib/utils/helpers';
 
 export const load: LayoutServerLoad = async ({ url, locals }) => {
 	const targetPath = '/maintenance';
@@ -34,6 +35,7 @@ export const load: LayoutServerLoad = async ({ url, locals }) => {
 	}
 
 	return {
-		user: locals.user
+		// never locals.user itself - it's the full row, password hash included
+		user: locals.user ? toPublicUser(locals.user, { self: true }) : null
 	};
 };

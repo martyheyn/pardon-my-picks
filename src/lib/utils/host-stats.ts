@@ -1,4 +1,4 @@
-import type { $Enums } from '@prisma/client';
+import type { $Enums } from '$lib/generated/prisma/browser';
 import { normalizePickType } from './helpers';
 
 // every number about the hosts' picks - host pages, share cards and the X bot - is worked out here,

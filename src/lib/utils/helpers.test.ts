@@ -1,5 +1,73 @@
 import { describe, it, expect } from 'vitest';
-import { hasGameStarted, normalizePickType, planPickSave } from './helpers';
+import {
+	databaseSchema,
+	hasGameStarted,
+	normalizePickType,
+	planPickSave,
+	toPublicUser
+} from './helpers';
+
+describe('toPublicUser', () => {
+	// a full row, as locals.user and prisma.user.findUnique hand it over
+	const row = {
+		id: 'user-1',
+		username: 'zach',
+		avatar: 'avatars/zach.png',
+		email: 'zach@example.test',
+		role: 'admin',
+		hashed_password: '$argon2id$v=19$secret',
+		resetToken: 'reset-token-hash',
+		expiresAt: new Date('2026-12-04T00:00:00Z'),
+		createdAt: new Date('2026-01-01T00:00:00Z'),
+		updatedAt: new Date('2026-01-01T00:00:00Z')
+	};
+
+	it('keeps only the public fields, so the password hash and reset token never go out', () => {
+		expect(Object.keys(toPublicUser(row, { self: true })).sort()).toEqual([
+			'avatar',
+			'email',
+			'id',
+			'username'
+		]);
+		expect(JSON.stringify(toPublicUser(row, { self: true }))).not.toMatch(
+			/argon2|reset-token|admin/
+		);
+	});
+
+	it("includes email only for the user's own account", () => {
+		expect(toPublicUser(row, { self: true }).email).toBe('zach@example.test');
+		expect(toPublicUser(row, { self: false }).email).toBe(null);
+	});
+});
+
+describe('databaseSchema', () => {
+	it("reads the url's schema param", () => {
+		expect(databaseSchema('postgresql://user:pass@db.example.com:5432/picks?schema=pmt')).toBe(
+			'pmt'
+		);
+	});
+
+	it('finds it among other params, with an encoded password', () => {
+		expect(
+			databaseSchema(
+				'postgresql://user:p%40ss%23word@db.example.com/picks?sslmode=require&schema=pmt'
+			)
+		).toBe('pmt');
+	});
+
+	it('leaves it to the adapter default when the url names no schema', () => {
+		expect(databaseSchema('postgresql://user:pass@db.example.com/picks?sslmode=require')).toBe(
+			undefined
+		);
+		expect(databaseSchema('postgresql://user:pass@db.example.com/picks?schema=')).toBe(undefined);
+	});
+
+	it('returns undefined rather than throwing on a missing or unparseable url', () => {
+		expect(databaseSchema(undefined)).toBe(undefined);
+		expect(databaseSchema('')).toBe(undefined);
+		expect(databaseSchema('not a url')).toBe(undefined);
+	});
+});
 
 describe('hasGameStarted', () => {
 	const kickoff = new Date('2026-10-26T00:20:00Z');

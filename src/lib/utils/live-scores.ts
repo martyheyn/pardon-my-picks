@@ -1,4 +1,4 @@
-import type { $Enums } from '@prisma/client';
+import type { $Enums } from '$lib/generated/prisma/browser';
 import { fullNameToMascot } from '$lib/utils/matching-format';
 
 // the parts of ESPN's events response this file reads (same feed scripts/mark-games.js grades from)

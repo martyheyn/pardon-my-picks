@@ -1,6 +1,6 @@
 // src/lib/server/auth.ts
 import { prisma } from '$lib/server/prisma';
-import type { Session, User } from '@prisma/client';
+import type { Session, User } from '$lib/generated/prisma/client';
 import { generateSecureRandomString } from '$lib/utils/helpers';
 
 interface SessionWithToken extends Session {

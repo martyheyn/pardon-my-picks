@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
 	import type { Writable } from 'svelte/store';
-	import type { User } from '@prisma/client';
+	import type { PublicUser } from '$lib/utils/types';
 	import { page } from '$app/stores';
 	import { fade, slide } from 'svelte/transition';
 	import { quintInOut } from 'svelte/easing';
@@ -14,7 +14,7 @@
 		user,
 		scrollY,
 		sideNavItems
-	}: { user: User | null; scrollY: number; sideNavItems: SideNavItems } = $props();
+	}: { user: PublicUser | null; scrollY: number; sideNavItems: SideNavItems } = $props();
 
 	// Retrieve user store from context
 	const sideNavCollasped: Writable<boolean> = getContext('sideNavCollasped');
