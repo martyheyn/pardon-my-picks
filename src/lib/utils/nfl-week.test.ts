@@ -1,5 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { daysSinceWeekStart, easternHour, getCurrentWeek, getWeekDates } from './nfl-week';
+import {
+	daysSinceWeekStart,
+	easternHour,
+	getCurrentWeek,
+	getWeekDates,
+	isOnThanksgiving,
+	thanksgivingDate,
+	thanksgivingWeek
+} from './nfl-week';
 
 // kickoffs below are real games from the picks table, written in ET (-04:00 before the first
 // Sunday of November, -05:00 after)
@@ -115,5 +123,39 @@ describe('easternHour', () => {
 		expect(easternHour(new Date('2026-11-10T01:30:00-05:00'))).toBe(1);
 		expect(easternHour(new Date('2026-11-10T13:00:00Z'))).toBe(8);
 		expect(easternHour(new Date('2026-07-01T04:00:00Z'))).toBe(0);
+	});
+});
+
+describe('thanksgivingDate', () => {
+	it('is the fourth Thursday of November', () => {
+		expect(thanksgivingDate(2024)).toBe('2024-11-28');
+		expect(thanksgivingDate(2025)).toBe('2025-11-27');
+		expect(thanksgivingDate(2026)).toBe('2026-11-26');
+		// November starts on a Thursday, so the first Thursday is the 1st
+		expect(thanksgivingDate(2029)).toBe('2029-11-22');
+	});
+});
+
+describe('thanksgivingWeek', () => {
+	it('is the week getCurrentWeek gives on Thanksgiving', () => {
+		expect(thanksgivingWeek(2024)).toBe(13);
+		expect(thanksgivingWeek(2026)).toBe(12);
+		for (const season of [2024, 2025, 2026, 2027, 2029]) {
+			const thanksgivingNoon = new Date(`${thanksgivingDate(season)}T12:00:00-05:00`);
+			expect(thanksgivingWeek(season)).toBe(getCurrentWeek(season, thanksgivingNoon));
+		}
+	});
+});
+
+describe('isOnThanksgiving', () => {
+	it('takes all three Thanksgiving games, including the night game that is Friday in UTC', () => {
+		expect(isOnThanksgiving(2026, new Date('2026-11-26T12:30:00-05:00'))).toBe(true);
+		expect(isOnThanksgiving(2026, new Date('2026-11-26T16:30:00-05:00'))).toBe(true);
+		expect(isOnThanksgiving(2026, new Date('2026-11-27T01:20:00Z'))).toBe(true);
+	});
+
+	it('turns down the Black Friday game and the Sunday games', () => {
+		expect(isOnThanksgiving(2026, new Date('2026-11-27T15:00:00-05:00'))).toBe(false);
+		expect(isOnThanksgiving(2026, new Date('2026-11-29T13:00:00-05:00'))).toBe(false);
 	});
 });

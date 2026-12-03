@@ -23,6 +23,12 @@
 	});
 
 	const personas = ['Big Cat', 'PFT', 'Memes', 'Hank', 'Max', 'Zach'];
+
+	// the Thanksgiving pick can be a spread or a total, so its row picks which - and only asks for
+	// over/under when it's a total
+	let thanksgivingBetType: Record<string, 'spreads' | 'totals'> = $state(
+		Object.fromEntries(personas.map((person) => [person, 'spreads']))
+	);
 </script>
 
 <div
@@ -35,6 +41,12 @@
 	>
 		<h1 class="font-header text-2xl sm:text-3xl">Place this weeks picks here</h1>
 	</div>
+
+	{#if data.isThanksgivingWeek}
+		<p class="mt-2 text-sm">
+			Thanksgiving week: each host's third pick goes in the Thanksgiving row, on a Thursday game.
+		</p>
+	{/if}
 
 	<!-- relative, so it stays under whatever the admin segment is -->
 	<a href="x-post" class="block mt-2 w-fit text-sm underline">
@@ -76,6 +88,7 @@
 					<div class="flex flex-row gap-x-4 items-center">
 						<p>Spread:</p>
 						<input type="hidden" name="betType" value="spreads" />
+						<input type="hidden" name="specialBet" value="" />
 						<label for="team-name" class="block text-sm font-semibold text-gray-800 flex-1">
 							<select
 								name="teamName"
@@ -104,6 +117,7 @@
 						<input type="hidden" name="person" value={person} />
 						<p>Total:</p>
 						<input type="hidden" name="betType" value="totals" />
+						<input type="hidden" name="specialBet" value="" />
 						<label for="team-name" class="block text-sm font-semibold text-gray-800 flex-1">
 							<select
 								name="teamName"
@@ -137,6 +151,57 @@
 							/>
 						</label>
 					</div>
+
+					{#if data.isThanksgivingWeek}
+						<div class="flex flex-row gap-x-4 items-center">
+							<input type="hidden" name="person" value={person} />
+							<input type="hidden" name="specialBet" value="thanksgiving" />
+							<p>Thanksgiving:</p>
+							<label class="block text-sm font-semibold text-gray-800 flex-1">
+								<select
+									name="betType"
+									bind:value={thanksgivingBetType[person]}
+									class="py-2 w-full text-black bg-[#fcfeff]! indent-2 border focus:outline-none focus:border-blue-300 rounded-md transition duration-150 ease-in-out"
+								>
+									<option value="spreads">Spread</option>
+									<option value="totals">Total</option>
+								</select>
+							</label>
+							<label class="block text-sm font-semibold text-gray-800 flex-1">
+								<select
+									name="teamName"
+									class="py-2 w-full text-black bg-[#fcfeff]! indent-2 border focus:outline-none focus:border-blue-300 rounded-md transition duration-150 ease-in-out"
+								>
+									<option value="">--Choose Team--</option>
+									{#each nflTeams as team}
+										<option value={team}>{team}</option>
+									{/each}
+								</select>
+							</label>
+							{#if thanksgivingBetType[person] === 'totals'}
+								<label class="block text-sm font-semibold text-gray-800 flex-1">
+									<select
+										name="overUnder"
+										class="py-2 w-full text-black bg-[#fcfeff]! indent-2 border focus:outline-none focus:border-blue-300 rounded-md transition duration-150 ease-in-out"
+									>
+										<option value="">--Over / Under--</option>
+										<option value="under">Under</option>
+										<option value="over">Over</option>
+									</select>
+								</label>
+							{:else}
+								<input type="hidden" name="overUnder" value="" />
+							{/if}
+							<label class="block text-sm font-semibold text-gray-800 flex-1">
+								<input
+									name="points"
+									type="text"
+									placeholder="Points"
+									class="py-2 w-full text-black bg-[#fcfeff]! indent-2 border focus:outline-none focus:border-blue-300 rounded-md transition duration-150 ease-in-out"
+								/>
+							</label>
+						</div>
+					{/if}
 				</div>
 			</div>
 
