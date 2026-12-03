@@ -8,12 +8,12 @@
 import { PrismaPg } from '@prisma/adapter-pg';
 import { Argon2id } from 'oslo/password';
 import { PrismaClient } from '../src/lib/generated/prisma/client.ts';
-import { databaseSchema } from '../src/lib/utils/helpers.ts';
+import { databaseSchema, UTC_SESSION_OPTIONS } from '../src/lib/utils/helpers.ts';
 import { getCurrentWeek } from '../src/lib/utils/nfl-week.ts';
 
 const prisma = new PrismaClient({
 	adapter: new PrismaPg(
-		{ connectionString: process.env.DATABASE_URL },
+		{ connectionString: process.env.DATABASE_URL, options: UTC_SESSION_OPTIONS },
 		{ schema: databaseSchema(process.env.DATABASE_URL) }
 	)
 });

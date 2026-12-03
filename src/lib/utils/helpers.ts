@@ -13,6 +13,14 @@ export function databaseSchema(databaseUrl: string | undefined): string | undefi
 	return new URL(databaseUrl).searchParams.get('schema') || undefined;
 }
 
+// pg connection `options` that pin each session's TimeZone to UTC. The pg driver adapter writes a
+// Date as UTC wall-clock time with no offset ('2026-12-06 18:00:00') and reads timestamptz values
+// back as if they were UTC, so it assumes the session is UTC. On a database whose TimeZone isn't,
+// every gameDate, updatedAt and session expiry would be stored hours off - while Prisma still reads
+// it back looking right, so only mark-games.js and SQL now() checks would notice. Prisma 6 sent
+// absolute instants and didn't need this
+export const UTC_SESSION_OPTIONS = '-c TimeZone=UTC';
+
 export function getDayOfWeek(): number {
 	const date = new Date().toLocaleString('en-US', { timeZone: 'America/New_York' });
 	return new Date(date).getDay();
