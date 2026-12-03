@@ -1,5 +1,44 @@
 import { describe, it, expect } from 'vitest';
-import { databaseSchema, hasGameStarted, normalizePickType, planPickSave } from './helpers';
+import {
+	databaseSchema,
+	hasGameStarted,
+	normalizePickType,
+	planPickSave,
+	toPublicUser
+} from './helpers';
+
+describe('toPublicUser', () => {
+	// a full row, as locals.user and prisma.user.findUnique hand it over
+	const row = {
+		id: 'user-1',
+		username: 'zach',
+		avatar: 'avatars/zach.png',
+		email: 'zach@example.test',
+		role: 'admin',
+		hashed_password: '$argon2id$v=19$secret',
+		resetToken: 'reset-token-hash',
+		expiresAt: new Date('2026-12-04T00:00:00Z'),
+		createdAt: new Date('2026-01-01T00:00:00Z'),
+		updatedAt: new Date('2026-01-01T00:00:00Z')
+	};
+
+	it('keeps only the public fields, so the password hash and reset token never go out', () => {
+		expect(Object.keys(toPublicUser(row, { self: true })).sort()).toEqual([
+			'avatar',
+			'email',
+			'id',
+			'username'
+		]);
+		expect(JSON.stringify(toPublicUser(row, { self: true }))).not.toMatch(
+			/argon2|reset-token|admin/
+		);
+	});
+
+	it("includes email only for the user's own account", () => {
+		expect(toPublicUser(row, { self: true }).email).toBe('zach@example.test');
+		expect(toPublicUser(row, { self: false }).email).toBe(null);
+	});
+});
 
 describe('databaseSchema', () => {
 	it("reads the url's schema param", () => {

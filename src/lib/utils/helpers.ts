@@ -1,3 +1,20 @@
+import type { PublicUser } from './types';
+
+// what a load function may send the browser about a user (see PublicUser). Fields are copied one by
+// one rather than spread-and-delete, so a column added to User later stays server-side by default.
+// self: the signed-in user looking at their own account - the only time email goes along
+export function toPublicUser(
+	user: { id: string; username: string; avatar: string | null; email: string | null },
+	{ self }: { self: boolean }
+): PublicUser {
+	return {
+		id: user.id,
+		username: user.username,
+		avatar: user.avatar,
+		email: self ? user.email : null
+	};
+}
+
 export function generateSecureRandomString(length: number): string {
 	const bytes = new Uint8Array(length);
 	crypto.getRandomValues(bytes);

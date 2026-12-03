@@ -41,6 +41,8 @@ In `$queryRaw` templates, every `${}` is a bind parameter — even inside an SQL
 
 Fully hand-rolled, no Lucia/Auth.js — see `src/lib/server/auth.ts` for session create/validate and `oslo`'s Argon2id for password hashing (a server-side `PEPPER` env var is appended before hashing in `login`/`register`). `hooks.server.ts` reads the `session` cookie on every request into `event.locals.user`/`session` (typed in `app.d.ts`). There's no centralized route guard — each protected `+page.server.ts` checks `if (!user)` / `if (user.role !== 'admin')` itself. Maintenance mode and `[year]/[week]` param validation are enforced globally in the root `+layout.server.ts`. `login`/`register` accept `?redirectTo=` and send the user there afterwards — same-site paths only, checked by `safeRedirectPath` in `utils/helpers.ts`.
 
+Never return a `User` row — `locals.user` or a `prisma.user` result — from a load function. It carries `hashed_password` and the reset token, and anything a load returns is readable by whoever can load the page, in its `__data.json`. Pass it through `toPublicUser(user, { self })` (`utils/helpers.ts`), which copies `id`, `username` and `avatar`, plus `email` only when `self` (the signed-in user's own account); components type it as `PublicUser` (`utils/types.ts`).
+
 ### Routing (`src/routes/`)
 
 Standard SvelteKit file-based routing. Conventions worth knowing before touching routes:

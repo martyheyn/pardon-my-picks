@@ -5,6 +5,16 @@ export type Alert = {
 	alertType: 'error' | 'success' | undefined;
 };
 
+// the parts of a user that may reach the browser - build it with toPublicUser in utils/helpers.ts.
+// Never the whole User row: load data ends up in __data.json, readable by anyone who can load the
+// page, and the row has the password hash and reset token. email is null unless it's your own account
+export type PublicUser = {
+	id: string;
+	username: string;
+	avatar: string | null;
+	email: string | null;
+};
+
 // a page's link preview tags (og/twitter), rendered by the root layout
 export type PageMeta = {
 	title: string;
