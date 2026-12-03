@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 import { espnEventToOdds, fetchEspnEvent } from '$lib/utils/espn';
 import { prisma } from '$lib/server/prisma';
-import { type $Enums, type Prisma } from '@prisma/client';
+import type { $Enums, Prisma } from '$lib/generated/prisma/client';
 import { type PickData } from '$lib/utils/types';
 
 import { fullNameToMascot } from '$lib/utils/matching-format';

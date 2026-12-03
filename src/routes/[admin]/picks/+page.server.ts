@@ -3,7 +3,7 @@ import type { Actions, PageServerLoad } from './$types';
 import { fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
 import { generateSecureRandomString } from '$lib/utils/helpers';
-import { type $Enums } from '@prisma/client';
+import type { $Enums } from '$lib/generated/prisma/client';
 
 import { fullNameToMascot, mascotToFullName } from '$lib/utils/matching-format';
 

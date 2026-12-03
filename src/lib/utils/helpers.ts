@@ -4,6 +4,15 @@ export function generateSecureRandomString(length: number): string {
 	return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+// the Postgres schema named by DATABASE_URL's ?schema= param, for the pg driver adapter. Prisma 6's
+// engine read that param itself; Prisma 7's adapter ignores the URL's and only takes one passed in,
+// and without it queries go to "public". undefined means the adapter default (public).
+// URL.canParse rather than try/catch: an Invalid URL error carries the input, password and all
+export function databaseSchema(databaseUrl: string | undefined): string | undefined {
+	if (!databaseUrl || !URL.canParse(databaseUrl)) return undefined;
+	return new URL(databaseUrl).searchParams.get('schema') || undefined;
+}
+
 export function getDayOfWeek(): number {
 	const date = new Date().toLocaleString('en-US', { timeZone: 'America/New_York' });
 	return new Date(date).getDay();

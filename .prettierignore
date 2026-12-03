@@ -15,3 +15,6 @@ yarn.lock
 # Playwright output
 /test-results
 /playwright-report
+
+# Prisma client - built by `prisma generate` (postinstall)
+/src/lib/generated

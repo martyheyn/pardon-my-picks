@@ -2,7 +2,7 @@
 	import { fly } from 'svelte/transition';
 	import { quadInOut } from 'svelte/easing';
 	import Icon from '../icon.svelte';
-	import type { User } from '@prisma/client';
+	import type { User } from '$lib/generated/prisma/browser';
 
 	let { user }: { user: User | null } = $props();
 	let showSocials = $state(false);

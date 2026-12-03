@@ -11,3 +11,6 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 /test-results
 /playwright-report
+
+# Prisma client - built by `prisma generate` (postinstall)
+/src/lib/generated

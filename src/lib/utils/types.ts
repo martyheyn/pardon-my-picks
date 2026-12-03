@@ -1,4 +1,4 @@
-import { type $Enums, Prisma } from '@prisma/client';
+import type { $Enums, Prisma } from '$lib/generated/prisma/browser';
 
 export type Alert = {
 	text: string | undefined;
@@ -18,12 +18,12 @@ export type PageMeta = {
 	};
 };
 
-export const picksWithTaisAndFades = Prisma.validator<Prisma.PickDefaultArgs>()({
+export const picksWithTaisAndFades = {
 	include: {
 		tail: true,
 		fade: true
 	}
-});
+} satisfies Prisma.PickDefaultArgs;
 export type PicksWithTailsAndFades = Prisma.PickGetPayload<typeof picksWithTaisAndFades>;
 
 export type PickByPerson = {

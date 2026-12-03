@@ -1,5 +1,34 @@
 import { describe, it, expect } from 'vitest';
-import { hasGameStarted, normalizePickType, planPickSave } from './helpers';
+import { databaseSchema, hasGameStarted, normalizePickType, planPickSave } from './helpers';
+
+describe('databaseSchema', () => {
+	it("reads the url's schema param", () => {
+		expect(databaseSchema('postgresql://user:pass@db.example.com:5432/picks?schema=pmt')).toBe(
+			'pmt'
+		);
+	});
+
+	it('finds it among other params, with an encoded password', () => {
+		expect(
+			databaseSchema(
+				'postgresql://user:p%40ss%23word@db.example.com/picks?sslmode=require&schema=pmt'
+			)
+		).toBe('pmt');
+	});
+
+	it('leaves it to the adapter default when the url names no schema', () => {
+		expect(databaseSchema('postgresql://user:pass@db.example.com/picks?sslmode=require')).toBe(
+			undefined
+		);
+		expect(databaseSchema('postgresql://user:pass@db.example.com/picks?schema=')).toBe(undefined);
+	});
+
+	it('returns undefined rather than throwing on a missing or unparseable url', () => {
+		expect(databaseSchema(undefined)).toBe(undefined);
+		expect(databaseSchema('')).toBe(undefined);
+		expect(databaseSchema('not a url')).toBe(undefined);
+	});
+});
 
 describe('hasGameStarted', () => {
 	const kickoff = new Date('2026-10-26T00:20:00Z');
