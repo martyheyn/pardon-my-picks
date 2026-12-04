@@ -1,5 +1,6 @@
 // per-host details the pick data doesn't carry. The host list itself comes from whoever has picks in
-// the season (see resolveHosts) - this only adds the url slug, X handle and old slugs to redirect
+// the season (see resolveHosts) - this only adds the url slug, X handle, old slugs to redirect and
+// their horse in the race
 export type HostConfig = {
 	// the Pick.person value
 	person: string;
@@ -8,6 +9,15 @@ export type HostConfig = {
 	xHandle: string | null;
 	// other slugs that should redirect to this host's page
 	aliases: string[];
+	// their horse in the homepage race: static/horses/horse-<number>.svg, and the color of their lane's
+	// line - the horse's silks, lightened where needed to stand out on the dark board. Hosts without
+	// one race as their avatar
+	horse?: HorseConfig;
+};
+
+export type HorseConfig = {
+	number: number;
+	color: string;
 };
 
 const HOSTS: HostConfig[] = [
@@ -16,42 +26,48 @@ const HOSTS: HostConfig[] = [
 		slug: 'bigcat',
 		displayName: 'Big Cat',
 		xHandle: '@BarstoolBigCat',
-		aliases: ['big-cat']
+		aliases: ['big-cat'],
+		horse: { number: 18, color: '#EE6A32' }
 	},
 	{
 		person: 'PFT',
 		slug: 'pft',
 		displayName: 'PFT',
 		xHandle: '@PFTCommenter',
-		aliases: ['pft-commenter']
+		aliases: ['pft-commenter'],
+		horse: { number: 5, color: '#FFB612' }
 	},
 	{
 		person: 'Hank',
 		slug: 'hank',
 		displayName: 'Hank',
 		xHandle: '@hen_ease',
-		aliases: ['handsome-hank']
+		aliases: ['handsome-hank'],
+		horse: { number: 10, color: '#7F9DD8' }
 	},
 	{
 		person: 'Memes',
 		slug: 'memes',
 		displayName: 'Memes',
 		xHandle: '@PardonMyMeme',
-		aliases: []
+		aliases: [],
+		horse: { number: 11, color: '#4A9BE8' }
 	},
 	{
 		person: 'Max',
 		slug: 'max',
 		displayName: 'Max',
 		xHandle: '@Philly_Mays',
-		aliases: ['bat-girl']
+		aliases: ['bat-girl'],
+		horse: { number: 1, color: '#2FA3AB' }
 	},
 	{
 		person: 'Zach',
 		slug: 'zach',
 		displayName: 'Zach',
 		xHandle: '@Zaccornelius_',
-		aliases: []
+		aliases: [],
+		horse: { number: 6, color: '#EF4B53' }
 	},
 	{
 		person: 'Jake',

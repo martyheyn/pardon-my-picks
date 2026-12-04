@@ -268,13 +268,10 @@ type StandingsRow = {
 	rank: number;
 };
 
-// most points first, then fewest losses, then by name. Hosts with the same points share a rank
-export function buildStandings(picks: StatsPick[]): StandingsRow[] {
-	const rows = distinctPersons(picks).map((person) => {
-		const record = tallyRecord(picks.filter((pick) => pick.person === person));
-		return { person, record, points: standingsPoints(record), rank: 0 };
-	});
-
+// sorts rows in place, most points first, then fewest losses, then by name, and fills in rank. Rows
+// with the same points share a rank. The standings and the race both rank with this, so a host sits
+// in the same place in each
+function rankRows<R extends StandingsRow>(rows: R[]): R[] {
 	rows.sort(
 		(a, b) =>
 			b.points - a.points || a.record.losses - b.record.losses || a.person.localeCompare(b.person)
@@ -284,6 +281,15 @@ export function buildStandings(picks: StatsPick[]): StandingsRow[] {
 		row.rank = i > 0 && rows[i - 1].points === row.points ? rows[i - 1].rank : i + 1;
 	});
 	return rows;
+}
+
+export function buildStandings(picks: StatsPick[]): StandingsRow[] {
+	const rows = distinctPersons(picks).map((person) => {
+		const record = tallyRecord(picks.filter((pick) => pick.person === person));
+		return { person, record, points: standingsPoints(record), rank: 0 };
+	});
+
+	return rankRows(rows);
 }
 
 export function personAhead(
@@ -369,4 +375,119 @@ export function computeSeasonStats<P extends StatsPick>(picks: P[]): SeasonStats
 		latestCompletedWeek: lastCompleted,
 		worstWeek: lastCompleted === null ? null : worstWeek(picks, lastCompleted)
 	};
+}
+
+// the race (api/race-results, drawn by components/race.svelte) runs the regular season, so its
+// finish line is week 18 and playoff picks are left out of it
+export const RACE_FINISH_WEEK = 18;
+
+// a host's season-to-date record after `week`
+export type RaceWeek = {
+	week: number;
+	record: WinLossPush;
+	points: number;
+};
+
+type RacePick = Pick<StatsPick, 'week' | 'winner' | 'push'>;
+
+// one host's running record after each week they have a graded pick in, oldest first. A week they
+// sat out has no entry, so each entry carries its own week number - never go by its position
+export function raceWeeks(picks: RacePick[]): RaceWeek[] {
+	const gradedByWeek = new Map<number, RacePick[]>();
+	for (const pick of picks) {
+		if (pick.week === null || pick.week > RACE_FINISH_WEEK) continue;
+		if (pickOutcome(pick) === null) continue;
+
+		const weekPicks = gradedByWeek.get(pick.week) ?? [];
+		weekPicks.push(pick);
+		gradedByWeek.set(pick.week, weekPicks);
+	}
+
+	const season = { wins: 0, losses: 0, pushes: 0 };
+	return [...gradedByWeek.entries()]
+		.sort(([a], [b]) => a - b)
+		.map(([week, weekPicks]) => {
+			const weekRecord = tallyRecord(weekPicks);
+			season.wins += weekRecord.wins;
+			season.losses += weekRecord.losses;
+			season.pushes += weekRecord.pushes;
+
+			const record = { ...season };
+			return { week, record, points: standingsPoints(record) };
+		});
+}
+
+export type RaceStanding<H> = H & {
+	// their latest entry at or before the week asked about
+	current: RaceWeek;
+	record: WinLossPush;
+	points: number;
+	rank: number;
+};
+
+// where every host stands after `week`, best first, ranked the same way as the standings. A host
+// with no graded pick by then hadn't joined the race yet and is left out
+export function raceStandingsAt<H extends { person: string; weeks: RaceWeek[] }>(
+	hosts: H[],
+	week: number
+): RaceStanding<H>[] {
+	const rows: RaceStanding<H>[] = [];
+	for (const host of hosts) {
+		const weeksSoFar = host.weeks.filter((entry) => entry.week <= week);
+		if (weeksSoFar.length === 0) continue;
+
+		const current = weeksSoFar[weeksSoFar.length - 1];
+		rows.push({ ...host, current, record: current.record, points: current.points, rank: 0 });
+	}
+
+	return rankRows(rows);
+}
+
+// how many points the finish line stands for: the leader's pace over the whole regular season. That
+// puts the leader raceWeek/18 of the way down the track, so whoever leads after week 18 is on the
+// line. A leader with no points yet is treated as having 1 so the track always has a length
+export function raceFinishPoints(leaderPoints: number, raceWeek: number): number {
+	const week = Math.min(Math.max(raceWeek, 1), RACE_FINISH_WEEK);
+	return (Math.max(leaderPoints, 1) * RACE_FINISH_WEEK) / week;
+}
+
+// the height a week without a win climbs, as a share of the whole season's climb - a little over a
+// dot's height on the board, so its dot doesn't land on top of the week before
+export const RACE_STALL_STEP = 0.15;
+// winless weeks never take more than this share of a lane's climb, so winning weeks still rise a bit
+const MAX_STALL_SHARE = 0.8;
+
+// how far up its lane each week's dot sits: 0 at the start, 1 at week 18. Weeks climb with the
+// calendar, except a week without a win - its dot would sit right on top of the one before - which
+// climbs RACE_STALL_STEP. That height comes out of the winning weeks, which are already spread out
+// across the lane, so the newest dot stays at week/18, where the horse's nose is
+export function raceLaneHeights(weeks: Pick<RaceWeek, 'week' | 'points'>[]): number[] {
+	if (weeks.length === 0) return [];
+
+	const steps = weeks.map((entry, i) => {
+		const previous = i === 0 ? { week: 0, points: 0 } : weeks[i - 1];
+		const natural = (entry.week - previous.week) / RACE_FINISH_WEEK;
+		// a winless week after weeks off already climbs far enough on its own
+		const stalled = entry.points === previous.points && natural < RACE_STALL_STEP;
+		return { natural, stalled };
+	});
+
+	const climb = weeks[weeks.length - 1].week / RACE_FINISH_WEEK;
+	const stalledCount = steps.filter((step) => step.stalled).length;
+	const winningClimb = steps
+		.filter((step) => !step.stalled)
+		.reduce((sum, step) => sum + step.natural, 0);
+
+	// nothing but winless weeks: they share the climb evenly
+	const stallStep =
+		winningClimb === 0
+			? climb / stalledCount
+			: Math.min(RACE_STALL_STEP, (climb * MAX_STALL_SHARE) / stalledCount);
+	const winningScale = winningClimb === 0 ? 0 : (climb - stallStep * stalledCount) / winningClimb;
+
+	let height = 0;
+	return steps.map((step) => {
+		height += step.stalled ? stallStep : step.natural * winningScale;
+		return height;
+	});
 }
