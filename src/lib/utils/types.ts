@@ -1,4 +1,5 @@
 import type { $Enums, Prisma } from '$lib/generated/prisma/browser';
+import type { RaceWeek } from './host-stats';
 
 export type Alert = {
 	text: string | undefined;
@@ -13,6 +14,25 @@ export type PublicUser = {
 	username: string;
 	avatar: string | null;
 	email: string | null;
+};
+
+// one host's lane in the race, as api/race-results sends it
+export type RaceHost = {
+	person: string;
+	displayName: string;
+	avatar: string;
+	// their host page for that season
+	href: string;
+	// the horse image, or null for a host without one (they race as their avatar)
+	horse: string | null;
+	// their lane's line
+	color: string;
+	weeks: RaceWeek[];
+};
+
+export type RaceSeason = {
+	year: number;
+	hosts: RaceHost[];
 };
 
 // a page's link preview tags (og/twitter), rendered by the root layout

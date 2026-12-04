@@ -312,48 +312,6 @@ export const personaAvatarPath = (person: string) => {
 	}
 };
 
-export const personasLabelToCamelCase = (person: string) => {
-	switch (person) {
-		case 'Big Cat':
-			return 'bigCat';
-		case 'PFT':
-			return 'pft';
-		case 'Hank':
-			return 'hank';
-		case 'Jake':
-			return 'jake';
-		case 'Max':
-			return 'max';
-		case 'Memes':
-			return 'memes';
-		case 'Zach':
-			return 'zach';
-		default:
-			return 'big-cat';
-	}
-};
-
-export const camelCaseToLabel = (person: string) => {
-	switch (person) {
-		case 'bigCat':
-			return 'Big Cat';
-		case 'pft':
-			return 'PFT';
-		case 'hank':
-			return 'Hank';
-		case 'jake':
-			return 'Jake';
-		case 'max':
-			return 'Max';
-		case 'memes':
-			return 'Memes';
-		case 'zach':
-			return 'Zach';
-		default:
-			return 'Big Cat';
-	}
-};
-
 export const personasLabelToslug = (person: string) => {
 	switch (person) {
 		case 'Big Cat':

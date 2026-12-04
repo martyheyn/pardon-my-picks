@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="800" height="480">
+  <title>Racing horse 11</title>
+  <defs>
+    <linearGradient id="h11-body" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="200">
+      <stop offset="0" stop-color="#fbf6ec"/>
+      <stop offset="0.55" stop-color="#efe5d2"/>
+      <stop offset="1" stop-color="#cdbfa6"/>
+    </linearGradient>
+    <linearGradient id="h11-far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8ccb5"/>
+      <stop offset="1" stop-color="#b3a68e"/>
+    </linearGradient>
+    <linearGradient id="h11-silk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- tail -->
+  <path d="M120,116 C100,108 76,110 52,122 C40,128 28,136 14,142 C30,142 40,138 50,136 C40,144 30,150 18,160 C34,158 48,152 60,146 C54,156 46,164 40,174 C58,166 74,154 88,142 C98,136 108,132 118,132 Z" fill="#2a2220"/>
+  <path d="M116,120 C92,116 64,124 34,142" fill="none" stroke="#5a4a44" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/><path d="M114,126 C92,126 70,138 46,156" fill="none" stroke="#5a4a44" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/><path d="M114,130 C96,134 78,146 58,164" fill="none" stroke="#5a4a44" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- far legs -->
+  <path d="M266,132 C286,134 300,142 312,148 L334,153 C340,154 345,157 348,161 L356,166 L350,175 L342,170 C338,169 334,168 330,167 L306,162 C290,158 274,154 262,150 Z" fill="url(#h11-far)" stroke="#5e5040" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M348,161 C354,161 359,163 362,165 L360,177 L348,175 L351,168 Z" fill="#3a3330"/>
+  <path d="M142,142 C140,158 130,166 116,170 L92,173 C85,174 78,175 70,177 L56,180 L52,188 L44,182 L52,174 C58,171 64,169 70,167 L88,163 C102,159 110,150 112,134 Z" fill="url(#h11-far)" stroke="#5e5040" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M52,174 L44,180 C40,183 38,187 38,191 L50,192 L54,184 Z" fill="#3a3330"/>
+
+  <!-- body, neck, head -->
+  <path d="M116,114 C130,104 160,104 190,108 C215,111 232,108 246,98 C262,82 280,62 298,50 L301,34 L310,48 C318,50 326,54 333,60 C343,72 354,88 362,98 C366,104 364,111 358,113 C352,115 346,113 340,110 C332,108 325,104 318,98 C314,95 311,92 309,90 C300,104 290,120 282,138 C276,150 270,160 260,166 C238,172 210,176 186,174 C168,173 154,170 146,164 C132,156 116,144 112,130 C111,122 112,117 116,114 Z" fill="url(#h11-body)" stroke="#5e5040" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- near legs -->
+  <path d="M258,140 C278,144 296,156 306,164 L326,172 C332,174 337,177 340,181 L346,190 L336,194 L330,187 C326,185 322,184 318,183 L298,177 C284,172 270,168 256,163 Z" fill="url(#h11-body)" stroke="#5e5040" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M340,181 C346,182 351,184 353,187 L349,198 L336,195 L338,188 Z" fill="#3a3330"/>
+  <path d="M152,146 C156,164 146,178 128,184 L104,190 C97,192 90,195 84,199 L70,206 L64,210 L58,202 L66,196 C72,192 78,188 84,185 L98,178 C110,172 116,160 114,140 Z" fill="url(#h11-body)" stroke="#5e5040" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M66,198 L58,203 C54,206 52,210 52,214 L64,216 L68,208 Z" fill="#3a3330"/>
+
+  <!-- blend leg joints into body -->
+  <ellipse cx="136" cy="147" rx="17" ry="9" fill="url(#h11-body)"/>
+  <ellipse cx="263" cy="151" rx="9" ry="12" fill="url(#h11-body)"/>
+
+  <!-- muscle definition -->
+  <path d="M250,104 C256,120 262,134 262,148" fill="none" stroke="#b9aa90" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/><path d="M244,108 C242,124 244,138 250,150" fill="none" stroke="#b9aa90" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/><path d="M150,112 C160,124 162,140 156,156" fill="none" stroke="#b9aa90" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/><path d="M120,124 C132,128 142,136 148,148" fill="none" stroke="#b9aa90" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/><path d="M206,150 C220,154 236,154 248,150" fill="none" stroke="#b9aa90" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/><path d="M262,94 C274,104 284,114 290,124" fill="none" stroke="#b9aa90" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/><path d="M330,70 C340,82 348,94 354,104" fill="none" stroke="#b9aa90" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/><path d="M318,98 C322,88 330,84 336,88" fill="none" stroke="#b9aa90" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/><path d="M316,170 L330,175" fill="none" stroke="#b9aa90" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/><path d="M84,190 L100,182" fill="none" stroke="#b9aa90" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- gloss -->
+  <path d="M132,112 C160,106 200,110 236,106" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M292,60 C282,72 272,86 264,100" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M332,66 C340,76 348,88 354,98" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- face details -->
+  <path d="M318,64 C321,61 326,61 328,64 C326,67 321,68 318,64 Z" fill="#2a2220"/>
+  <circle cx="324.5" cy="63.5" r="1" fill="#fff"/>
+  <path d="M316,60 C320,57 326,57 330,60" fill="none" stroke="#5e5040" stroke-width="1.2"/>
+  <path d="M352,102 C355,100 358,101 359,104" fill="none" stroke="#2a2220" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M344,111 C348,112 352,112 356,111" fill="none" stroke="#5e5040" stroke-width="1.2"/>
+
+  <!-- mane + forelock -->
+  <path d="M300,48 C292,52 284,58 276,66 L282,68 L270,74 L276,77 L262,84 L268,87 L254,94 L262,96 L248,104 C258,104 266,98 272,92 L268,100 L280,88 L278,96 L290,80 L290,88 L298,72 L300,78 L306,62 Z" fill="#2a2220"/>
+  <path d="M296,56 C286,66 276,78 264,92" fill="none" stroke="#5a4a44" stroke-width="1.4" opacity="0.8"/>
+  <path d="M304,46 C312,48 316,52 318,58 L312,56 L314,62 L306,56 L304,62 L300,54 Z" fill="#2a2220"/>
+
+  <!-- bridle -->
+  <g fill="none" stroke="#6b3f24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M311,50 L318,96"/>
+    <path d="M309,54 C316,52 324,54 330,58"/>
+    <path d="M338,84 C343,92 345,100 346,108"/>
+    <path d="M318,80 L340,86"/>
+  </g>
+  <circle cx="345" cy="108" r="3" fill="none" stroke="#c9ccd1" stroke-width="2"/>
+
+  <!-- saddle cloth -->
+  <path d="M130,111 C150,107 172,106 194,108 L196,150 C176,154 156,156 136,158 C132,142 130,126 130,111 Z"
+        fill="#006BB6" stroke="#5e5040" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M133,116 C154,112 174,111 194,113" fill="none" stroke="#F58426" stroke-width="2.5"/>
+  <path d="M136,152 C156,150 176,148 195,145" fill="none" stroke="#F58426" stroke-width="2.5"/>
+  <text x="163" y="144" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="26" fill="#ffffff">11</text>
+
+  <!-- saddle + girth -->
+  <path d="M176,104 C188,98 208,98 220,104 L218,112 C204,110 190,110 178,112 Z" fill="#6b3f24"/>
+  <path d="M180,104 C192,100 206,100 216,104" fill="none" stroke="#8f5a36" stroke-width="1.5"/>
+  <path d="M206,110 L210,174" stroke="#6b3f24" stroke-width="5"/>
+
+  <!-- reins -->
+  <path d="M278,82 C300,92 324,100 345,108" fill="none" stroke="#6b3f24" stroke-width="2.2"/>
+
+  <!-- jockey: leg -->
+  <path d="M188,98 C204,98 220,102 232,108 C230,118 222,128 214,134 L204,130 C210,124 214,118 216,114 C206,112 194,110 186,108 Z"
+        fill="#BEC0C2" stroke="rgba(0,0,0,0.3)" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- stirrup leather + iron -->
+  <path d="M212,112 L212,146" stroke="#6b3f24" stroke-width="2"/>
+  <path d="M204,146 L220,146 L218,152 L206,152 Z" fill="none" stroke="#c9ccd1" stroke-width="2"/>
+  <!-- boot -->
+  <path d="M204,130 L216,134 L214,146 L220,147 L218,152 L202,150 L202,140 Z" fill="#2a2220"/>
+  <path d="M204,130 L216,134 L215,138 L203,135 Z" fill="#a0683e"/>
+
+  <!-- jockey: torso -->
+  <path d="M176,104 C178,80 206,62 238,56 C250,54 258,62 256,72 C240,82 220,96 204,108 C194,112 182,110 176,104 Z"
+        fill="#006BB6" stroke="rgba(0,0,0,0.35)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M176,104 C178,80 206,62 238,56 C250,54 258,62 256,72 C240,82 220,96 204,108 C194,112 182,110 176,104 Z" fill="url(#h11-silk)"/>
+  <!-- silks: chest band -->
+  <path d="M206,72 C214,80 220,90 222,98 L214,104 C212,94 206,84 198,77 Z" fill="#F58426" opacity="0.95"/>
+  <!-- collar -->
+  <path d="M244,58 C248,62 250,68 248,72" fill="none" stroke="#F58426" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- jockey: arm -->
+  <path d="M236,64 C248,68 262,74 272,80 L268,87 C258,82 244,76 232,72 Z"
+        fill="#006BB6" stroke="rgba(0,0,0,0.35)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M252,70 L258,73 L255,80 L249,77 Z" fill="#F58426"/>
+  <path d="M265,77 L272,80 L268,87 L262,84 Z" fill="#F58426"/>
+  <path d="M270,79 C276,79 280,82 279,86 C277,89 272,89 269,86 Z" fill="#f4f1ea" stroke="rgba(0,0,0,0.3)" stroke-width="1"/>
+  <!-- whip -->
+  <path d="M274,84 L244,104" stroke="#2a2220" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- jockey: head -->
+  <path d="M250,52 C250,58 254,64 260,64 C266,64 270,60 270,56 Z" fill="#f0c39b"/>
+  <path d="M262,58 L268,58" stroke="#5e5040" stroke-width="1"/>
+  <!-- helmet -->
+  <path d="M245,52 C245,40 255,34 264,35 C273,36 278,42 278,50 L284,52 C284,54 282,55 279,55 L245,55 Z"
+        fill="#006BB6" stroke="rgba(0,0,0,0.35)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M261,35 C263,40 264,46 264,55" fill="none" stroke="#F58426" stroke-width="3.5"/>
+  <path d="M250,42 C254,38 258,37 262,37" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+  <!-- goggles -->
+  <path d="M266,50 L278,50 C279,53 277,55 274,55 L267,55 Z" fill="#3b4a5a" stroke="#2a2220" stroke-width="1"/>
+  <path d="M269,51 L272,51" stroke="#9fd0ff" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M250,52 L266,51" stroke="#2a2220" stroke-width="1.5"/>
+</svg>
